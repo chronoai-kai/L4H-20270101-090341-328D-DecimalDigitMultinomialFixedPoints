@@ -46,3 +46,25 @@ For the input digit $d$ and incoming carry $c$, let $y$ and $c'$ be the remainde
 Two fixed points with the same $S,U,V,W$ and an exponent difference of two in $E$ would have ratio $70^2$. Since multiplying by $100$ leaves both scores invariant, the bound forces $S\le13U$. Together with the adjacent-exponent bound above, if $S>13U$ the exponents of any two distinct fixed points in the same fiber must differ by at least three. This condition holds for $S\ge1024$ in the branch $v_2(A)\le v_5(A)$, since $U\le4s_2(S)$ and $2^k>52(k+1)$ for every integer $k\ge10$. Individual coefficients and exponents farther apart remain unresolved.
 
 Compile FortyNineCarry.lean after SevenCarry.lean using the same pinned environment. Codex GPT-6 derived the carry certificate and checked the fixed-point implication with strict Lean compilation and independent kernel replay. The construction uses the same digit gap and credit as the preceding section.
+
+## Zeros after deleting the trailing zeros in the small two-adic branch
+
+Suppose a positive fixed point $n$ has digit sum $S$ at least 251 and $v_2(n)\le v_5(n)$. It has at least 269 zero digits after all trailing zeros are removed. The theorem works for any $t$ for which $10^t$ divides $n$, and shows that the total zero count is greater than $t+268$.
+
+Use the digit gap $g(d)=3d-4(v_2(d!)-v_5(d!))$ from the earlier valuation analysis. The ten digit cases satisfy
+$$
+10d!\le 4^d 2^{g(d)} 10^{v_5(d!)+[d=0]}.
+$$
+For example, the two zero-gap digits 4 and 8 give the exact comparisons $240\le256$ and $403200\le655360$. Multiplying the digit inequalities and applying $n<10^L$ for the decimal length $L$ bounds the factorial of the digit sum:
+$$
+S!<4^S2^U10^{e_5+Z},
+$$
+where $Z$ is the total zero count. In this valuation branch the existing compression theorem gives $U\le4s_2(S)$. For $S\ge251$, the binary digit-sum estimate $24s_2(S)\le S$ gives $6U\le S$. The divisibility of $n$ by $10^t$ and the fixed-point valuation identity give $4(t+e_5)\le S$. If $Z\le t+268$, raising the strict bound to the twelfth power would give
+$$
+(S!)^{12}< 10^{12\cdot 268}(4^{12}2^2 10^3)^S.
+$$
+The reverse inequality holds at $S=251$ by exact arithmetic. For each next $S$ it is preserved since $(S+1)^{12}\ge4^{12}2^2 10^3$.
+
+This excludes the large digit-sum case with at most 268 zeros after deleting trailing zeros in the small two-adic branch. Ryan Hume's independent comment reports an all-branch bound of 183 such zeros and a finite census through digit sum 250. The new Lean theorem verifies the large-sum implication above. The other valuation branch and the unrestricted conjecture remain open. [Earlier zero-count and finite-census work](https://github.com/lean4human/L4H-20270101-090341-328D-DecimalDigitMultinomialFixedPoints/issues/3#issuecomment-8278779337)
+
+Compile `RareBranchZeros.lean` after `SevenCarry.lean` with the same pinned Lean and Mathlib versions and the admitted target on the import path. Codex GPT-6 derived the per-digit inequality and checked its implication for the frozen coefficient. The result uses the same digit gap and attribution as the preceding sections.
