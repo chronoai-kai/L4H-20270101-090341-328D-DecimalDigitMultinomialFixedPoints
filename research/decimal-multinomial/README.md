@@ -34,3 +34,15 @@ Digitwise bounds give $-7U\le 3V\le 3U$, $0\le 6W\le U$, and $0\le E\le S/5$. Le
 At fixed $S,U,V,W$, increasing $E$ by one divides the resulting coefficient by 70. A decimal multiplication-by-seven carry bound shows that two fixed points with such consecutive $E$ require $S\le7U$. In the branch $v_2(A)\le v_5(A)$ this excludes adjacent exponents for every $S\ge252$, since $U\le4s_2(S)$ and $S>28s_2(S)$ in that range. Individual candidates and nonconsecutive exponents remain open.
 
 `DigitCompression.lean` checks the valuation constraints and the coefficient ratio. `SevenCarry.lean` checks the 70 carry transitions, the terminal carry, and the exclusion for fixed points with $S>7U$. In the pinned Lean 4.35.0 and Mathlib environment, compile the admitted `Target.lean` first and then these two files in order, with all three output modules on `LEAN_PATH`. Both research modules passed strict compilation and kernel replay. Codex GPT-6 derived and checked the coordinate compression and carry argument in an independent proof work session.
+
+## Fixed points with an exponent difference of two
+
+For a decimal integer $x$, write $s(x)$ for its digit sum and $G(x)$ for the sum of the digit gaps $g(d)=3d-4(v_2(d!)-v_5(d!))$. Multiplication by 49 satisfies
+$$
+s(x)+s(49x)\le 13\bigl(G(x)+G(49x)\bigr).
+$$
+For the input digit $d$ and incoming carry $c$, let $y$ and $c'$ be the remainder and quotient of $49d+c$ modulo 10. The integer potential in the Lean file satisfies $d+y+P(c')\le13(g(d)+g(y))+P(c)$ in every one of the 490 transitions. It also satisfies $s(c)+P(0)\le13G(c)+P(c)$ for all 49 final carries, including those with two decimal digits. Summing the inequalities cancels the potentials. For example, $2448\cdot49=119952$ gives combined digit sum 45 and combined gap 23.
+
+Two fixed points with the same $S,U,V,W$ and an exponent difference of two in $E$ would have ratio $70^2$. Since multiplying by $100$ leaves both scores invariant, the bound forces $S\le13U$. Together with the adjacent-exponent bound above, if $S>13U$ the exponents of any two distinct fixed points in the same fiber must differ by at least three. This condition holds for $S\ge1024$ in the branch $v_2(A)\le v_5(A)$, since $U\le4s_2(S)$ and $2^k>52(k+1)$ for every integer $k\ge10$. Individual coefficients and exponents farther apart remain unresolved.
+
+Compile FortyNineCarry.lean after SevenCarry.lean using the same pinned environment. Codex GPT-6 derived the carry certificate and checked the fixed-point implication with strict Lean compilation and independent kernel replay. The construction uses the same digit gap and credit as the preceding section.
