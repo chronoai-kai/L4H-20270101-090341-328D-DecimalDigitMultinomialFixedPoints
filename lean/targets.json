@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "fa6fe97f778132aa2c9ddd3c0a9f62b690523bf8a3bc9ae4795aea75338965ef",
-      "source": {
-        "revision": "b431eaabbd531b3f82f9e01586eb529e2fbbe9a9",
-        "path": "README.md",
-        "sha256": "677eaa496621dded25dd08ca6bab19104fe54d89345cde397a3aaf96c9b37b37",
-        "authors": [
-          "Stefano Spezia"
-        ],
-        "locator": "Stefano Spezia, OEIS A384955, revision twenty three, lines five through nine, the fixed point conjecture on line nine and the coefficient on lines five and seven.",
-        "prior_credit": "Stefano Spezia states the decimal fixed-point conjecture and computes the value at fifteen hundred and twelve. Later conditional reductions and finite checks leave the general exclusion open."
-      },
       "reading": {
         "en": {
           "statement": "For a nonnegative integer $n$ with decimal digits $d_1,\\ldots,d_r$, set\n$$a(n)=\\frac{(d_1+\\cdots+d_r)!}{d_1!\\cdots d_r!}.$$\nUse every digit position, including repeated digits, and take $0!=1$. In particular $a(0)=1$.\n\nIs it true for every $n\\ge0$ that\n$$a(n)=n\\quad\\Longleftrightarrow\\quad n=1\\ \\text{or}\\ n=1512\\,?$$",
@@ -35,7 +23,43 @@
           "title": "十进制数位多项式系数的固定点",
           "value": "在已核验有限范围之外，分类所有等于其十进制数位多项式系数的整数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At zero Lean uses an empty list and the source uses a single zero digit. Both multinomials equal one. A single nonzero digit gives value one irrespective of any trailing zeros.",
+        "correspondence": {
+          "conclusion": "Classifies every integer equal to its decimal digit multinomial coefficient, beyond the verified finite ranges.",
+          "correspondence": "The biconditional states both exceptional equalities and excludes any other nonnegative input.",
+          "definitions": "The list multinomial counts one category per digit position. It uses the digit value as the multiplicity of that category. Repeated digits remain separate positions.",
+          "hypotheses": "Leading zeros are absent from the canonical decimal expansion. Zero entries in the list contribute a factorial of one and zero to the sum.",
+          "reviewer": "site-review-apIdD6h6aJ-OmZNr7dc62o2K46htnjoxARNU6RX7Y4Q",
+          "scope": "Every nonnegative integer is in scope. Finite checks constrain candidate examples only.",
+          "source_statement": "The source asks whether one and fifteen hundred and twelve are the only fixed points of the decimal digit coefficient."
+        },
+        "dependencies": "The target uses Mathlib decimal lists and position-indexed multinomial coefficients. Its value has the ordinary factorial quotient and its indexing order does not affect the value.",
+        "domains": "All natural numbers with their ordinary base-ten expansion. Each digit position belongs to the list with its multiplicity.",
+        "evidence": {
+          "audit_sha256": "b6f8c153d2ef99d4cb3b3748fd362e83dcee00b78d11f9324248f833080bd3a9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ac4d0912e696b6acbaf122fe6a2738affdfa65e9a6e7d70bfcb97410eb7ad142"
+        },
+        "nonvacuity": "The digit list and its finite multinomial exist for all natural inputs. The factorial product divides the factorial of the digit sum.",
+        "preparer": "site-publication-b431eaabbd531b3f82f9e01586eb529e2fbbe9a9",
+        "reviewer": "site-review-apIdD6h6aJ-OmZNr7dc62o2K46htnjoxARNU6RX7Y4Q",
+        "source_sha256": "677eaa496621dded25dd08ca6bab19104fe54d89345cde397a3aaf96c9b37b37",
+        "target_digest": "fa6fe97f778132aa2c9ddd3c0a9f62b690523bf8a3bc9ae4795aea75338965ef"
+      },
+      "source": {
+        "authors": [
+          "Stefano Spezia"
+        ],
+        "locator": "Stefano Spezia, OEIS A384955, revision twenty three, lines five through nine, the fixed point conjecture on line nine and the coefficient on lines five and seven.",
+        "path": "README.md",
+        "prior_credit": "Stefano Spezia states the decimal fixed-point conjecture and computes the value at fifteen hundred and twelve. Later conditional reductions and finite checks leave the general exclusion open.",
+        "revision": "b431eaabbd531b3f82f9e01586eb529e2fbbe9a9",
+        "sha256": "677eaa496621dded25dd08ca6bab19104fe54d89345cde397a3aaf96c9b37b37"
+      },
+      "state": "ready",
+      "target_digest": "fa6fe97f778132aa2c9ddd3c0a9f62b690523bf8a3bc9ae4795aea75338965ef"
     }
   }
 }
