@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20270101-090341-328D-DecimalDigitMultinomialFixedPoints",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "fa6fe97f778132aa2c9ddd3c0a9f62b690523bf8a3bc9ae4795aea75338965ef",
+      "source": {
+        "revision": "b431eaabbd531b3f82f9e01586eb529e2fbbe9a9",
+        "path": "README.md",
+        "sha256": "677eaa496621dded25dd08ca6bab19104fe54d89345cde397a3aaf96c9b37b37",
+        "authors": [
+          "Stefano Spezia"
+        ],
+        "locator": "Stefano Spezia, OEIS A384955, revision twenty three, lines five through nine, the fixed point conjecture on line nine and the coefficient on lines five and seven.",
+        "prior_credit": "Stefano Spezia states the decimal fixed-point conjecture and computes the value at fifteen hundred and twelve. Later conditional reductions and finite checks leave the general exclusion open."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a nonnegative integer $n$ with decimal digits $d_1,\\ldots,d_r$, set\n$$a(n)=\\frac{(d_1+\\cdots+d_r)!}{d_1!\\cdots d_r!}.$$\nUse every digit position, including repeated digits, and take $0!=1$. In particular $a(0)=1$.\n\nIs it true for every $n\\ge0$ that\n$$a(n)=n\\quad\\Longleftrightarrow\\quad n=1\\ \\text{or}\\ n=1512\\,?$$",
+          "title": "Fixed points of the decimal digit multinomial coefficient",
+          "value": "Classifies every integer equal to its decimal digit multinomial coefficient, beyond the verified finite ranges."
+        },
+        "zh": {
+          "statement": "设非负整数 $n$ 的十进制数位依次为 $d_1,\\ldots,d_r$，令\n$$a(n)=\\frac{(d_1+\\cdots+d_r)!}{d_1!\\cdots d_r!}.$$\n相同数字在不同位置分别计入，约定 $0!=1$。特别地，$a(0)=1$。\n\n是否对每个 $n\\ge0$，都有 $a(n)=n$ 当且仅当 $n=1$ 或 $n=1512$？",
+          "title": "十进制数位多项式系数的固定点",
+          "value": "在已核验有限范围之外，分类所有等于其十进制数位多项式系数的整数。"
+        }
+      }
+    }
+  }
 }
