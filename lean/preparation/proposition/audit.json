@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero Lean uses the empty digit list, whose multinomial is one. Treating zero as one zero digit gives that same value.",
+      "clause": "definition",
+      "conclusion": "The value is the specified natural multinomial coefficient, so its denominator divides the numerator.",
+      "definitions": "The base-ten digit function and List.multinomial use the sum and the product of factorials over positions.",
+      "dependencies": "Mathlib’s binomial product formula for a cons list gives the ordinary multinomial formula by induction.",
+      "hypotheses": "The only input restriction is a natural number. Repeated digits remain distinct positions of the list.",
+      "nonvacuity": "The function is defined even at zero, and at the two digits three and five it returns fifty-six.",
+      "quantifiers": "The natural input n ranges over nonnegative integers, and the digit list has one entry per position.",
+      "scope_and_credit": "Frozen lines five and seven specify Spezia’s coefficient, and the pinned decimal definition uses the same factorial quotient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero has coefficient one and is excluded. One and 1512 satisfy the equation by direct evaluation.",
+      "clause": "fixed-points",
+      "conclusion": "The target asserts both listed fixed points and excludes all other inputs through the reverse and forward directions.",
+      "definitions": "The coefficient is the same decimal-position multinomial as in the source, equated to its argument.",
+      "dependencies": "The current OMA reduction proves a bounded part and invokes two large-digit-sum hypotheses for the universal result.",
+      "hypotheses": "No upper bound, digit-count restriction or arithmetic assumption is placed on n.",
+      "nonvacuity": "Both displayed positive candidates satisfy the defining equation. The antecedent fails for the worked input thirty-five.",
+      "quantifiers": "The quantifier is universal over natural inputs and the equivalence quantifies over no extra parameter.",
+      "scope_and_credit": "Frozen line nine attributes the conjecture to Spezia. The prior finite results are evidence and leave the universal question open.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ac4d0912e696b6acbaf122fe6a2738affdfa65e9a6e7d70bfcb97410eb7ad142",
+  "repository": "lean4human/L4H-20270101-090341-328D-DecimalDigitMultinomialFixedPoints",
+  "reviewer_operation": "site-review-apIdD6h6aJ-OmZNr7dc62o2K46htnjoxARNU6RX7Y4Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Frozen lines five and seven give the coefficient, and line nine asks for the full fixed-point classification. Its two named inputs and the universal biconditional both occur in the exact Lean clause. The unit and zero cases, both displayed examples, and the scope of the later conditional reduction were compared against the frozen definitions.",
+  "source_digest": "677eaa496621dded25dd08ca6bab19104fe54d89345cde397a3aaf96c9b37b37",
+  "target_id": "proposition"
+}

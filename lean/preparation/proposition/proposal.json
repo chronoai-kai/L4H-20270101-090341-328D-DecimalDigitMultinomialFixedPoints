@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(n) is the multinomial coefficient of the digits of n.",
+      "id": "definition",
+      "lean_fragment": "(Nat.digits 10 n).multinomial",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture: a(n) = n iff n = 1 or n = 1512.",
+      "id": "fixed-points",
+      "lean_fragment": "∀ n : Nat, digitCoefficient n = n ↔ n = 1 ∨ n = 1512",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b431eaabbd531b3f82f9e01586eb529e2fbbe9a9",
+  "reading": {
+    "en": {
+      "contribution": "Classifies every integer equal to its decimal digit multinomial coefficient, beyond the verified finite ranges.",
+      "credit": "Stefano Spezia states the decimal fixed-point conjecture and computes the value at fifteen hundred and twelve. Later conditional reductions and finite checks leave the general exclusion open.",
+      "motivation": "Stefano Spezia states the decimal fixed-point conjecture and computes the value at fifteen hundred and twelve. Later conditional reductions and finite checks leave the general exclusion open.",
+      "statement": "For a nonnegative integer $n$ with decimal digits $d_1,\\ldots,d_r$, set\n$$a(n)=\\frac{(d_1+\\cdots+d_r)!}{d_1!\\cdots d_r!}.$$\nUse every digit position, including repeated digits, and take $0!=1$. In particular $a(0)=1$.\n\nIs it true for every $n\\ge0$ that\n$$a(n)=n\\quad\\Longleftrightarrow\\quad n=1\\ \\text{or}\\ n=1512\\,?$$",
+      "title": "Fixed points of the decimal digit multinomial coefficient"
+    },
+    "zh": {
+      "contribution": "在已核验有限范围之外，分类所有等于其十进制数位多项式系数的整数。",
+      "credit": "Stefano Spezia 提出十进制固定点猜想并计算了数值一千五百一十二处的系数。后续的条件归约和有限检查尚未排除一般情形。",
+      "motivation": "Stefano Spezia 提出十进制固定点猜想并计算了数值一千五百一十二处的系数。后续的条件归约和有限检查尚未排除一般情形。",
+      "statement": "设非负整数 $n$ 的十进制数位依次为 $d_1,\\ldots,d_r$，令\n$$a(n)=\\frac{(d_1+\\cdots+d_r)!}{d_1!\\cdots d_r!}.$$\n相同数字在不同位置分别计入，约定 $0!=1$。特别地，$a(0)=1$。\n\n是否对每个 $n\\ge0$，都有 $a(n)=n$ 当且仅当 $n=1$ 或 $n=1512$？",
+      "title": "十进制数位多项式系数的固定点"
+    }
+  },
+  "repository": "lean4human/L4H-20270101-090341-328D-DecimalDigitMultinomialFixedPoints",
+  "review_scope": {
+    "boundary_cases": "At zero Lean uses an empty list and the source uses a single zero digit. Both multinomials equal one. A single nonzero digit gives value one irrespective of any trailing zeros.",
+    "correspondence": {
+      "conclusion": "Classifies every integer equal to its decimal digit multinomial coefficient, beyond the verified finite ranges.",
+      "correspondence": "The biconditional states both exceptional equalities and excludes any other nonnegative input.",
+      "definitions": "The list multinomial counts one category per digit position. It uses the digit value as the multiplicity of that category. Repeated digits remain separate positions.",
+      "hypotheses": "Leading zeros are absent from the canonical decimal expansion. Zero entries in the list contribute a factorial of one and zero to the sum.",
+      "reviewer": "site-review-apIdD6h6aJ-OmZNr7dc62o2K46htnjoxARNU6RX7Y4Q",
+      "scope": "Every nonnegative integer is in scope. Finite checks constrain candidate examples only.",
+      "source_statement": "The source asks whether one and fifteen hundred and twelve are the only fixed points of the decimal digit coefficient."
+    },
+    "dependencies": "The target uses Mathlib decimal lists and position-indexed multinomial coefficients. Its value has the ordinary factorial quotient and its indexing order does not affect the value.",
+    "domains": "All natural numbers with their ordinary base-ten expansion. Each digit position belongs to the list with its multiplicity.",
+    "nonvacuity": "The digit list and its finite multinomial exist for all natural inputs. The factorial product divides the factorial of the digit sum.",
+    "preparer": "site-publication-b431eaabbd531b3f82f9e01586eb529e2fbbe9a9",
+    "reviewer": "site-review-apIdD6h6aJ-OmZNr7dc62o2K46htnjoxARNU6RX7Y4Q",
+    "source_sha256": "677eaa496621dded25dd08ca6bab19104fe54d89345cde397a3aaf96c9b37b37",
+    "target_digest": "fa6fe97f778132aa2c9ddd3c0a9f62b690523bf8a3bc9ae4795aea75338965ef"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stefano Spezia"
+    ],
+    "locator": "Stefano Spezia, OEIS A384955, revision twenty three, lines five through nine, the fixed point conjecture on line nine and the coefficient on lines five and seven.",
+    "path": "README.md",
+    "prior_credit": "Stefano Spezia states the decimal fixed-point conjecture and computes the value at fifteen hundred and twelve. Later conditional reductions and finite checks leave the general exclusion open.",
+    "revision": "b431eaabbd531b3f82f9e01586eb529e2fbbe9a9",
+    "sha256": "677eaa496621dded25dd08ca6bab19104fe54d89345cde397a3aaf96c9b37b37"
+  },
+  "source_digest": "677eaa496621dded25dd08ca6bab19104fe54d89345cde397a3aaf96c9b37b37",
+  "sources": {
+    "README.md": {
+      "sha256": "677eaa496621dded25dd08ca6bab19104fe54d89345cde397a3aaf96c9b37b37"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Lemmas\nimport Mathlib.Data.Nat.Choose.Multinomial\n\ndef digitCoefficient (n : Nat) : Nat :=\n  (Nat.digits 10 n).multinomial\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat, digitCoefficient n = n ↔ n = 1 ∨ n = 1512\n",
+    "state": "preparing",
+    "target_digest": "fa6fe97f778132aa2c9ddd3c0a9f62b690523bf8a3bc9ae4795aea75338965ef"
+  },
+  "target_id": "proposition"
+}
