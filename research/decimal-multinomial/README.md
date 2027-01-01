@@ -22,3 +22,15 @@ In the extension, the required congruence is especially simple. A multiset of 25
 Ryan Hume checks complementary ranges by bounding zero counts and enumerating by digit sum. The number of nonzero digits supplies a separate bound and allows any number of zeros. [Zero-count and digit-sum bounds](https://github.com/lean4human/L4H-20270101-090341-328D-DecimalDigitMultinomialFixedPoints/issues/3#issuecomment-8278779337)
 
 The remaining case is a fixed point with at least 31 nonzero digits. The finite enumeration is a Python check. The Lean file verifies the reduction, the shortcut, and the three stated values.
+
+## Analytic restrictions at a fixed digit sum
+
+The valuation bounds also apply without a bound on the number of nonzero digits. Write $S$ for the digit sum, $A$ for the multinomial, and $e_p$ for the valuation of the product of the digit factorials. Use the coordinates
+$$
+U=3S-4(e_2-e_5),\qquad V=S-4e_3,\qquad W=e_5-e_7,\qquad E=e_5.
+$$
+Digitwise bounds give $-7U\le 3V\le 3U$, $0\le 6W\le U$, and $0\le E\le S/5$. Legendre's formula gives $U=4(v_2(A)-v_5(A))+4s_2(S)-s_5(S)$, where $s_p(S)$ is the base-$p$ digit sum. For a fixed $S$ and an $O(\log S)$ upper bound on $v_2(A)-v_5(A)$, there are consequently $O(S(\log S)^3)$ distinct candidate coefficients. The four coordinates recover all valuations of the denominator, which has prime factors only among 2, 3, 5, and 7. The earlier rare-valuation analysis supplies the digit gap used in $U$. [Prior valuation analysis](https://github.com/wanghuan-520/L4H-20270101-090341-328D-DecimalDigitMultinomialFixedPoints/blob/85bb76c81c5e225a63c928409a987c8f7448fbc2/lean/research/digit-multinomial-valuation/README.md)
+
+At fixed $S,U,V,W$, increasing $E$ by one divides the resulting coefficient by 70. A decimal multiplication-by-seven carry bound shows that two fixed points with such consecutive $E$ require $S\le7U$. In the branch $v_2(A)\le v_5(A)$ this excludes adjacent exponents for every $S\ge252$, since $U\le4s_2(S)$ and $S>28s_2(S)$ in that range. Individual candidates and nonconsecutive exponents remain open.
+
+`DigitCompression.lean` checks the valuation constraints and the coefficient ratio. `SevenCarry.lean` checks the 70 carry transitions, the terminal carry, and the exclusion for fixed points with $S>7U$. In the pinned Lean 4.35.0 and Mathlib environment, compile the admitted `Target.lean` first and then these two files in order, with all three output modules on `LEAN_PATH`. Both research modules passed strict compilation and kernel replay. Codex GPT-6 derived and checked the coordinate compression and carry argument in an independent proof work session.
