@@ -68,3 +68,15 @@ The reverse inequality holds at $S=251$ by exact arithmetic. For each next $S$ i
 This excludes the large digit-sum case with at most 268 zeros after deleting trailing zeros in the small two-adic branch. Ryan Hume's independent comment reports an all-branch bound of 183 such zeros and a finite census through digit sum 250. The new Lean theorem verifies the large-sum implication above. The other valuation branch and the unrestricted conjecture remain open. [Earlier zero-count and finite-census work](https://github.com/lean4human/L4H-20270101-090341-328D-DecimalDigitMultinomialFixedPoints/issues/3#issuecomment-8278779337)
 
 Compile `RareBranchZeros.lean` after `SevenCarry.lean` with the same pinned Lean and Mathlib versions and the admitted target on the import path. Codex GPT-6 derived the per-digit inequality and checked its implication for the frozen coefficient. The result uses the same digit gap and attribution as the preceding sections.
+
+## Sharper zero bound in the small two-adic branch
+
+A positive decimal fixed point with digit sum at least 252 and two-adic valuation at most its five-adic valuation has at least 278 zeros after removing all trailing zeros. This strengthens the earlier bound of 269 on this range.
+
+Use the previous digit-factorial inequality, keeping the exact Legendre budgets $U\le4s_2(S)-s_5(S)$ and $4(t+e_5)\le S-s_5(S)$, where $s_p$ is the base-$p$ digit sum. If the total zero count is at most $t+277$, raising the strict digit-factorial bound to the fourth power gives
+$$
+(S!)^4 < 4^{4S} 2^{4U} 10^{S-s_5(S)+4\cdot277}.
+$$
+Reverse this comparison directly at digit sums 252, 253 and 254. Starting at 255, bound the binary length by $8+(S-255)$. The resulting upper bound grows by the constant $4^4 2^{16}10$ at each subsequent index, while the factorial power grows by at least $256^4$. The base inequality at 255 therefore propagates to all larger sums. The bound concerns the small two-adic branch only. The complementary branch and the unrestricted fixed-point conjecture remain open.
+
+Compile \`RareBranchZeros.lean\` after \`SevenCarry.lean\` with the admitted target and the pinned Mathlib environment. The new declaration passed Lean 4.35.0 with warnings treated as errors and a fresh replay of the pinned imports. Codex GPT-6 derived and verified the sharper bound using the valuation identities and earlier digit-factorial inequality credited above. The new contribution is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
